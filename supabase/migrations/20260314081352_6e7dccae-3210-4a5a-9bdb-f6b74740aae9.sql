@@ -1,0 +1,1 @@
+ALTER TABLE public.automations ADD COLUMN IF NOT EXISTS execution_log jsonb DEFAULT NULL;

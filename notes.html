@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STL Revision Sheet - Topper Notes</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* -------------------------------------------
+       Clean Background & Base Styling
+       ------------------------------------------- */
+    body {
+      background-color: #e9ecef; /* Desk background outside the page */
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .notebook-page {
+      background-color: #fdfdfb; /* Clean paper color */
+      width: 100%;
+      max-width: 900px;
+      min-height: 100vh;
+      font-family: 'Kalam', cursive;
+      font-size: 19px;
+      color: #1a2a40; /* Dark blue "pen ink" */
+      line-height: 1.8;
+      padding: 40px 50px; /* Balanced padding */
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      border-radius: 5px;
+      position: relative;
+    }
+
+    /* -------------------------------------------
+       Highlighter Effects on Headings
+       ------------------------------------------- */
+    h1, h2, h3 {
+      font-weight: 700;
+      width: fit-content; 
+      margin-bottom: 5px;
+      padding: 0 5px;
+      border: none;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-top: 40px;
+      /* Yellow Highlighter */
+      background: linear-gradient(180deg, transparent 50%, rgba(255, 235, 59, 0.6) 50%);
+    }
+
+    h2 {
+      font-size: 24px;
+      margin-top: 30px;
+      /* Pink Highlighter */
+      background: linear-gradient(180deg, transparent 55%, rgba(255, 182, 193, 0.7) 55%);
+    }
+
+    /* -------------------------------------------
+       Hand-Drawn Tables
+       ------------------------------------------- */
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin: 15px 0 30px 0;
+      font-size: 17px;
+      background: rgba(255, 255, 255, 0.8);
+      border: 2px solid #5a7d9a; /* Pen border */
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    table th, table td {
+      border-bottom: 1px dashed #5a7d9a;
+      border-right: 1px dashed #5a7d9a;
+      padding: 8px 15px;
+      text-align: left;
+    }
+
+    table th:last-child, table td:last-child {
+      border-right: none;
+    }
+    table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table th {
+      background: #d4e6f1; /* Light pastel blue header */
+      color: #1a2a40;
+      font-size: 19px;
+    }
+
+    table tr:nth-child(even) {
+      background: rgba(240, 248, 255, 0.5);
+    }
+
+    /* -------------------------------------------
+       Inline Code (Red Pen effect)
+       ------------------------------------------- */
+    code {
+      font-family: 'Consolas', monospace;
+      font-size: 15px;
+      color: #c0392b; /* Red pen */
+      background: rgba(250, 219, 216, 0.4);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+
+    /* -------------------------------------------
+       Sticky Note (Tips Section)
+       ------------------------------------------- */
+    .tip {
+      background: #fff9c4; /* Pastel yellow */
+      padding: 20px 25px;
+      margin: 40px 10px;
+      border-radius: 2px 15px 15px 2px;
+      box-shadow: 3px 5px 15px rgba(0,0,0,0.15);
+      transform: rotate(-1.5deg); /* Slight tilt */
+      border-left: 5px solid #fbc02d;
+      font-size: 18px;
+    }
+    
+    .tip ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .tip li {
+      margin-bottom: 8px;
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="notebook-page">
+  <div class="content-wrapper">
+
+    <h1>📦 1. Containers</h1>
+
+    <h2>🔹 Vector</h2>
+    <table>
+      <tr><th>Function</th><th>Time</th><th>Use Case</th><th>Example</th></tr>
+      <tr><td>push_back</td><td>O(1) amortized</td><td>Add element at end</td><td><code>v.push_back(10);</code></td></tr>
+      <tr><td>pop_back</td><td>O(1)</td><td>Remove last element</td><td><code>v.pop_back();</code></td></tr>
+      <tr><td>size</td><td>O(1)</td><td>Get size</td><td><code>int n = v.size();</code></td></tr>
+      <tr><td>sort</td><td>O(n log n)</td><td>Sort vector</td><td><code>sort(v.begin(), v.end());</code></td></tr>
+      <tr><td>reverse</td><td>O(n)</td><td>Reverse vector</td><td><code>reverse(v.begin(), v.end());</code></td></tr>
+      <tr><td>find</td><td>O(n)</td><td>Find element</td><td><code>auto it = find(v.begin(), v.end(), 5);</code></td></tr>
+    </table>
+
+    <h2>🔹 Set (Ordered, Unique)</h2>
+    <table>
+      <tr><th>Function</th><th>Time</th><th>Use Case</th><th>Example</th></tr>
+      <tr><td>insert</td><td>O(log n)</td><td>Insert unique element</td><td><code>s.insert(5);</code></td></tr>
+      <tr><td>erase</td><td>O(log n)</td><td>Remove element</td><td><code>s.erase(5);</code></td></tr>
+      <tr><td>find</td><td>O(log n)</td><td>Search element</td><td><code>if(s.find(5)!=s.end())</code></td></tr>
+      <tr><td>lower_bound</td><td>O(log n)</td><td>First ≥ x</td><td><code>auto it=s.lower_bound(5);</code></td></tr>
+      <tr><td>count</td><td>O(log n)</td><td>Check existence (0 or 1)</td><td><code>s.count(5);</code></td></tr>
+    </table>
+
+    <h2>🔹 Unordered Set (Hash-based)</h2>
+    <table>
+      <tr><th>Function</th><th>Time</th><th>Use Case</th><th>Example</th></tr>
+      <tr><td>insert</td><td>O(1) avg</td><td>Fast insert</td><td><code>us.insert(5);</code></td></tr>
+      <tr><td>find</td><td>O(1) avg</td><td>Fast lookup</td><td><code>us.find(5);</code></td></tr>
+      <tr><td>count</td><td>O(1) avg</td><td>Check existence</td><td><code>us.count(5);</code></td></tr>
+      <tr><td>erase</td><td>O(1) avg</td><td>Remove element</td><td><code>us.erase(5);</code></td></tr>
+    </table>
+
+    <h2>🔹 Map (Key-Value, Ordered)</h2>
+    <table>
+      <tr><th>Function</th><th>Time</th><th>Use Case</th><th>Example</th></tr>
+      <tr><td>insert</td><td>O(log n)</td><td>Insert key-value</td><td><code>m.insert({1,10});</code></td></tr>
+      <tr><td>[] operator</td><td>O(log n)</td><td>Access/insert</td><td><code>m[1]=10;</code></td></tr>
+      <tr><td>find</td><td>O(log n)</td><td>Find key</td><td><code>if(m.find(1)!=m.end())</code></td></tr>
+      <tr><td>erase</td><td>O(log n)</td><td>Delete key</td><td><code>m.erase(1);</code></td></tr>
+      <tr><td>count</td><td>O(log n)</td><td>Check key exists</td><td><code>m.count(1);</code></td></tr>
+    </table>
+
+    <h2>🔹 Unordered Map</h2>
+    <table>
+      <tr><th>Function</th><th>Time</th><th>Use Case</th><th>Example</th></tr>
+      <tr><td>insert</td><td>O(1) avg</td><td>Fast insert</td><td><code>um[1]=10;</code></td></tr>
+      <tr><td>find</td><td>O(1) avg</td><td>Fast lookup</td><td><code>um.find(1);</code></td></tr>
+      <tr><td>count</td><td>O(1) avg</td><td>Check key exists</td><td><code>um.count(1);</code></td></tr>
+      <tr><td>erase</td><td>O(1) avg</td><td>Remove key</td><td><code>um.erase(1);</code></td></tr>
+    </table>
+
+    <h2>🔹 Stack</h2>
+    <table>
+      <tr><th>Function</th><th>Time</th><th>Use Case</th><th>Example</th></tr>
+      <tr><td>push</td><td>O(1)</td><td>Add element</td><td><code>st.push(10);</code></td></tr>
+      <tr><td>pop</td><td>O(1)</td><td>Remove element</td><td><code>st.pop();</code></td></tr>
+      <tr><td>top</td><td>O(1)</td><td>Access top element</td><td><code>st.top();</code></td></tr>
+    </table>
+
+    <h2>🔹 Queue</h2>
+    <table>
+      <tr><th>Function</th><th>Time</th><th>Use Case</th><th>Example</th></tr>
+      <tr><td>push</td><td>O(1)</td><td>Add element</td><td><code>q.push(10);</code></td></tr>
+      <tr><td>pop</td><td>O(1)</td><td>Remove element</td><td><code>q.pop();</code></td></tr>
+      <tr><td>front</td><td>O(1)</td><td>Access first element</td><td><code>q.front();</code></td></tr>
+      <tr><td>back</td><td>O(1)</td><td>Access last element</td><td><code>q.back();</code></td></tr>
+    </table>
+
+    <h2>🔹 Deque (Double Ended Queue)</h2>
+    <table>
+      <tr><th>Function</th><th>Time</th><th>Use Case</th><th>Example</th></tr>
+      <tr><td>push_back</td><td>O(1)</td><td>Insert at end</td><td><code>dq.push_back(10);</code></td></tr>
+      <tr><td>push_front</td><td>O(1)</td><td>Insert at front</td><td><code>dq.push_front(5);</code></td></tr>
+      <tr><td>pop_back</td><td>O(1)</td><td>Remove from end</td><td><code>dq.pop_back();</code></td></tr>
+      <tr><td>pop_front</td><td>O(1)</td><td>Remove from front</td><td><code>dq.pop_front();</code></td></tr>
+      <tr><td>front</td><td>O(1)</td><td>Access first element</td><td><code>dq.front();</code></td></tr>
+      <tr><td>back</td><td>O(1)</td><td>Access last element</td><td><code>dq.back();</code></td></tr>
+    </table>
+
+    <h2>🔹 Priority Queue (Heap)</h2>
+    <div style="background-color: #1a1b1e; border-radius: 12px; padding: 16px 20px; margin: 15px 0; max-width: 800px; font-family: system-ui, -apple-system, sans-serif; border: 1px solid #2d2d2d; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: bold; color: #ffffff;">
+          <span style="font-family: monospace;">&lt;/&gt;</span>
+          <span>C++</span>
+        </div>
+        <div style="cursor: pointer; display: flex;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e0e0e0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+        </div>
+      </div>
+      <pre style="background-color: transparent !important; border: none !important; margin: 0; padding: 0; overflow-x: auto;"><code style="background-color: transparent !important; font-family: 'Consolas', 'Monaco', 'Courier New', monospace; font-size: 14px; line-height: 1.6; color: #ffffff; white-space: pre;"><span style="color: #c6a0f6;">priority_queue</span><span style="color: #8caaee;">&lt;int&gt;</span> pq; <span style="color: #a5adcb;">// max heap</span>
+<span style="color: #c6a0f6;">priority_queue</span><span style="color: #8caaee;">&lt;int</span>, <span style="color: #c6a0f6;">vector</span><span style="color: #8caaee;">&lt;int&gt;</span>, <span style="color: #c6a0f6;">greater</span><span style="color: #8caaee;">&lt;int&gt;&gt;</span> pq2; <span style="color: #a5adcb;">// min heap</span></code></pre>
+    </div>
+
+    <table>
+      <tr><th>Function</th><th>Time</th><th>Use Case</th><th>Example</th></tr>
+      <tr><td>push</td><td>O(log n)</td><td>Insert element</td><td><code>pq.push(10);</code></td></tr>
+      <tr><td>pop</td><td>O(log n)</td><td>Remove top</td><td><code>pq.pop();</code></td></tr>
+      <tr><td>top</td><td>O(1)</td><td>Access max/min</td><td><code>pq.top();</code></td></tr>
+    </table>
+
+    <h1>⚙️ 2. Algorithms</h1>
+    <table>
+      <tr><th>Function</th><th>Time</th><th>Use Case</th><th>Example</th></tr>
+      <tr><td>sort</td><td>O(n log n)</td><td>Sorting</td><td><code>sort(v.begin(),v.end());</code></td></tr>
+      <tr><td>binary_search</td><td>O(log n)</td><td>Search sorted array</td><td><code>binary_search(v.begin(),v.end(),5);</code></td></tr>
+      <tr><td>lower_bound</td><td>O(log n)</td><td>First ≥ x</td><td><code>auto it=lower_bound(v.begin(),v.end(),5);</code></td></tr>
+      <tr><td>upper_bound</td><td>O(log n)</td><td>First > x</td><td><code>auto it=upper_bound(v.begin(),v.end(),5);</code></td></tr>
+      <tr><td>reverse</td><td>O(n)</td><td>Reverse range</td><td><code>reverse(v.begin(),v.end());</code></td></tr>
+      <tr><td>count</td><td>O(n)</td><td>Count occurrences</td><td><code>count(v.begin(),v.end(),5);</code></td></tr>
+      <tr><td>accumulate</td><td>O(n)</td><td>Sum elements</td><td><code>accumulate(v.begin(),v.end(),0);</code></td></tr>
+      <tr><td>next_permutation</td><td>O(n)</td><td>Next permutation</td><td><code>next_permutation(v.begin(),v.end());</code></td></tr>
+      <tr><td>max_element</td><td>O(n)</td><td>Max element</td><td><code>*max_element(v.begin(),v.end());</code></td></tr>
+      <tr><td>min_element</td><td>O(n)</td><td>Min element</td><td><code>*min_element(v.begin(),v.end());</code></td></tr>
+    </table>
+
+    <h1>🔁 3. Iterators</h1>
+    <table>
+      <tr><th>Type</th><th>Use Case</th><th>Example</th></tr>
+      <tr><td>begin</td><td>Start iterator</td><td><code>auto it=v.begin();</code></td></tr>
+      <tr><td>end</td><td>After last element</td><td><code>auto it=v.end();</code></td></tr>
+      <tr><td>reverse iterator</td><td>Reverse traversal</td><td><code>for(auto it=v.rbegin();it!=v.rend();++it)</code></td></tr>
+      <tr><td>auto iterator</td><td>Cleaner loops</td><td><code>for(auto x:v)</code></td></tr>
+    </table>
+
+    <h1>🧰 4. Utility Functions</h1>
+    <h2>🔹 Pair</h2>
+    <table>
+      <tr><th>Function</th><th>Use Case</th><th>Example</th></tr>
+      <tr><td>make_pair</td><td>Create pair</td><td><code>auto p=make_pair(1,2);</code></td></tr>
+      <tr><td>first / second</td><td>Access elements</td><td><code>p.first</code></td></tr>
+    </table>
+
+    <h2>🔹 Swap</h2>
+    <table>
+      <tr><th>Function</th><th>Time</th><th>Example</th></tr>
+      <tr><td>swap</td><td>O(1)</td><td><code>swap(x,y);</code></td></tr>
+    </table>
+
+    <h2>🔹 Min / Max</h2>
+    <table>
+      <tr><th>Function</th><th>Example</th></tr>
+      <tr><td>min</td><td><code>min(3,5);</code></td></tr>
+      <tr><td>max</td><td><code>max(3,5);</code></td></tr>
+    </table>
+
+    <h1>📌 5. Other Important STL Methods (Must Know)</h1>
+    <table>
+      <tr><th>Function</th><th>Use Case</th><th>Example</th></tr>
+      <tr><td>distance</td><td>Distance between iterators</td><td><code>distance(v.begin(), v.end());</code></td></tr>
+      <tr><td>all_of</td><td>Check all satisfy condition</td><td><code>all_of(v.begin(),v.end(),[](int x){return x &gt; 0;});</code></td></tr>
+      <tr><td>any_of</td><td>Any element satisfies</td><td><code>any_of(v.begin(),v.end(),[](int x){return x &gt; 0;});</code></td></tr>
+      <tr><td>none_of</td><td>No element satisfies</td><td><code>none_of(v.begin(),v.end(),[](int x){return x &lt; 0;});</code></td></tr>
+      <tr><td>fill</td><td>Fill container</td><td><code>fill(v.begin(),v.end(),0);</code></td></tr>
+      <tr><td>unique</td><td>Remove duplicates (sorted)</td><td><code>unique(v.begin(),v.end());</code></td></tr>
+    </table>
+
+    <div class="tip">
+      <strong>🧠 Quick Interview Tips:</strong>
+      <ul>
+        <li><b>vector + sort + binary_search</b> → most common combo</li>
+        <li>Prefer <b>unordered_map/set</b> for O(1)</li>
+        <li>Use <b>set/map</b> when order matters</li>
+        <li>Use <b>deque</b> for sliding window problems</li>
+        <li>Use <b>priority_queue</b> for top-K problems</li>
+        <li>Master <b>lower_bound / upper_bound</b></li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

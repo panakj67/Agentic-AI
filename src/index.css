@@ -1,0 +1,324 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 99%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 217 91% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 217 91% 50%;
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 217 91% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 240 5.9% 90%;
+    --sidebar-ring: 217 91% 60%;
+
+    /* Brand gradient tokens */
+    --agent-blue: 217 91% 60%;
+    --agent-blue-foreground: 0 0% 100%;
+    --agent-green: 142 71% 45%;
+    --agent-amber: 38 92% 50%;
+    --agent-surface: 240 5% 96%;
+    --gradient-agent: linear-gradient(135deg, hsl(217 91% 60%), hsl(262 83% 58%));
+    --shadow-card: 0 1px 3px 0 hsl(0 0% 0% / 0.04), 0 1px 2px -1px hsl(0 0% 0% / 0.04);
+    --shadow-elevated: 0 4px 6px -1px hsl(0 0% 0% / 0.05), 0 2px 4px -2px hsl(0 0% 0% / 0.05);
+  }
+
+  .dark {
+    --background: 222 15% 8%;
+    --foreground: 0 0% 98%;
+    --card: 222 15% 10%;
+    --card-foreground: 0 0% 98%;
+    --popover: 222 15% 10%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 222 12% 16%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 222 12% 16%;
+    --muted-foreground: 220 8% 56%;
+    --accent: 222 12% 16%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 222 12% 18%;
+    --input: 222 12% 18%;
+    --ring: 217 91% 60%;
+
+    --sidebar-background: 222 15% 7%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 222 12% 14%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 222 12% 16%;
+    --sidebar-ring: 217 91% 60%;
+
+    --agent-blue: 217 91% 60%;
+    --agent-blue-foreground: 0 0% 100%;
+    --agent-green: 142 71% 45%;
+    --agent-amber: 38 92% 50%;
+    --agent-surface: 222 12% 12%;
+    --shadow-card: 0 1px 3px 0 hsl(0 0% 0% / 0.3);
+    --shadow-elevated: 0 4px 6px -1px hsl(0 0% 0% / 0.4);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-image:
+      radial-gradient(1200px 600px at 20% -10%, hsl(var(--agent-blue) / 0.28), transparent 60%),
+      radial-gradient(900px 500px at 90% 10%, hsl(262 83% 58% / 0.24), transparent 65%),
+      linear-gradient(180deg, hsl(var(--background)) 0%, hsl(var(--card)) 100%);
+    background-attachment: fixed;
+  }
+}
+
+#root {
+  min-height: 100vh;
+  background: transparent;
+}
+
+@layer utilities {
+  .spotlight-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        35% 30% at 50% 45%,
+        hsl(var(--agent-blue) / 0.28),
+        transparent 65%
+      ),
+      radial-gradient(
+        22% 18% at 52% 50%,
+        hsl(var(--agent-amber) / 0.22),
+        transparent 60%
+      );
+    opacity: 0.9;
+    filter: blur(6px);
+    animation: spotlight-drift 18s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+
+
+
+  .summary-dialog {
+    background:
+      radial-gradient(140% 120% at 15% 0%, hsl(var(--agent-blue) / 0.22), transparent 55%),
+      radial-gradient(120% 120% at 90% 10%, hsl(262 83% 58% / 0.24), transparent 60%),
+      linear-gradient(180deg, hsl(var(--card)) 0%, hsl(var(--background)) 100%);
+    border: 1px solid hsl(var(--border));
+    box-shadow: 0 24px 50px -34px hsl(var(--agent-blue) / 0.7);
+  }
+
+  .summary-content {
+    border-radius: 12px;
+    padding: 16px;
+    background: hsl(var(--background) / 0.6);
+    backdrop-filter: blur(6px);
+    color: hsl(var(--foreground));
+  }
+
+  .summary-content h1,
+  .summary-content h2,
+  .summary-content h3 {
+    font-weight: 600;
+    color: hsl(var(--foreground));
+    margin-top: 16px;
+    margin-bottom: 8px;
+  }
+
+  .summary-content h1 {
+    font-size: 1rem;
+  }
+
+  .summary-content h2,
+  .summary-content h3 {
+    font-size: 0.9rem;
+  }
+
+  .summary-content p {
+    color: hsl(var(--foreground) / 0.9);
+    line-height: 1.7;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+  }
+
+  .summary-content ul,
+  .summary-content ol {
+    color: hsl(var(--foreground) / 0.9);
+    padding-left: 1.25rem;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+  }
+
+  .summary-content ul {
+    list-style: decimal;
+  }
+
+  .summary-content li {
+    margin-bottom: 6px;
+    line-height: 1.6;
+  }
+
+  .summary-content strong {
+    color: hsl(var(--agent-green));
+    font-weight: 600;
+  }
+
+  .summary-content b {
+    color: hsl(var(--foreground));
+  }
+
+  .summary-content .summary-key {
+    color: hsl(var(--agent-blue));
+  }
+
+  .summary-content a {
+    color: hsl(var(--agent-blue));
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .summary-content hr {
+    border-color: hsl(var(--border));
+    margin: 14px 0;
+  }
+
+  .gradient-agent {
+    background: linear-gradient(135deg, hsl(var(--agent-blue)), hsl(262 83% 58%));
+  }
+  .text-gradient-agent {
+    background: linear-gradient(135deg, hsl(var(--agent-blue)), hsl(262 83% 58%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 3px;
+  }
+
+  /* AI Chat Markdown Prose */
+  .chat-prose {
+    @apply text-sm leading-relaxed;
+  }
+  .chat-prose p {
+    @apply mb-3 last:mb-0;
+  }
+  .chat-prose h1 {
+    @apply text-xl font-bold mt-5 mb-3 text-foreground;
+  }
+  .chat-prose h2 {
+    @apply text-lg font-semibold mt-5 mb-2 text-foreground;
+  }
+  .chat-prose h3 {
+    @apply text-base font-semibold mt-4 mb-2 text-foreground;
+  }
+  .chat-prose strong {
+    @apply font-semibold text-foreground;
+  }
+  .chat-prose ul {
+    @apply list-disc pl-5 mb-3 space-y-1;
+  }
+  .chat-prose ol {
+    @apply list-decimal pl-5 mb-3 space-y-1;
+  }
+  .chat-prose li {
+    @apply leading-relaxed;
+  }
+  .chat-prose li > p {
+    @apply mb-1;
+  }
+  .chat-prose code {
+    @apply text-xs px-1.5 py-0.5 rounded bg-muted text-foreground font-mono;
+  }
+  .chat-prose pre {
+    @apply mb-3 rounded-lg overflow-x-auto bg-muted p-3;
+  }
+  .chat-prose pre code {
+    @apply bg-transparent p-0 text-xs leading-relaxed;
+  }
+  .chat-prose blockquote {
+    @apply border-l-2 border-muted-foreground/30 pl-4 italic text-muted-foreground mb-3;
+  }
+  .chat-prose hr {
+    @apply border-border my-4;
+  }
+  .chat-prose a {
+    @apply text-[hsl(var(--agent-blue))] underline underline-offset-2 hover:opacity-80;
+  }
+  .chat-prose table {
+    @apply w-full border-collapse text-xs;
+    background: hsl(var(--background));
+  }
+  .chat-prose thead {
+    background: hsl(var(--muted));
+  }
+  .chat-prose th {
+    @apply px-3 py-2.5 text-left font-semibold text-foreground border-b border-border;
+  }
+  .chat-prose td {
+    @apply px-3 py-2.5 border-b border-border text-foreground/80;
+  }
+  .chat-prose tbody tr:hover {
+    background: hsl(var(--muted) / 0.5);
+  }
+  .chat-prose tbody tr:last-child td {
+    @apply border-b-0;
+  }
+}
+
+@keyframes spotlight-drift {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(2%, 1.5%, 0) scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-1%, 0%, 0) scale(1);
+    opacity: 0.9;
+  }
+}

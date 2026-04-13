@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- TODO: Set the document title to the name of your application -->
+    <title>AI Agent - Intelligent Task Automation Platform</title>
+    <meta name="description" content="AI-powered agent platform that plans tasks, uses tools, remembers context, and automates workflows.">
+    <meta name="author" content="AI Agent" />
+    
+    
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/351c54f0-1ea9-4e9c-83ef-4c105f2fbb16/id-preview-504a4194--3bc5a7aa-7217-43a5-9485-63c20e1bade7.lovable.app-1773578246714.png">
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@Lovable" />
+    <meta name="twitter:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/351c54f0-1ea9-4e9c-83ef-4c105f2fbb16/id-preview-504a4194--3bc5a7aa-7217-43a5-9485-63c20e1bade7.lovable.app-1773578246714.png">
+    <style>
+      /* Splash loader — theme-aware */
+      :root { --loader-bg: #fafafa; --loader-dot: #3b82f6; --loader-text: #64748b; --loader-glow: rgba(59,130,246,0.25); }
+      .dark { --loader-bg: #0b1120; --loader-dot: #6d8aff; --loader-text: #64748b; --loader-glow: rgba(109,138,255,0.3); }
+      #splash-loader {
+        position: fixed; inset: 0; z-index: 99999;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+        background: var(--loader-bg);
+        transition: opacity .4s, visibility .4s;
+      }
+      #splash-loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+      .splash-logo {
+        width: 56px; height: 56px; border-radius: 16px;
+        background: linear-gradient(135deg, #3b82f6, #7c3aed);
+        display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 0 40px var(--loader-glow);
+        animation: splash-pulse 2s ease-in-out infinite;
+      }
+      .splash-logo svg { width: 28px; height: 28px; color: #fff; }
+      .splash-dots { display: flex; gap: 8px; }
+      .splash-dots span {
+        width: 8px; height: 8px; border-radius: 50%;
+        background: var(--loader-dot); opacity: .35;
+        animation: splash-bounce .6s ease-in-out infinite alternate;
+      }
+      .splash-dots span:nth-child(2) { animation-delay: .15s; }
+      .splash-dots span:nth-child(3) { animation-delay: .3s; }
+      @keyframes splash-bounce { to { opacity: 1; transform: translateY(-6px); } }
+      @keyframes splash-pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+    </style>
+    <script>
+      // Apply saved theme instantly to prevent flash
+      (function(){
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+    <meta property="og:title" content="AI Agent - Intelligent Task Automation Platform">
+  <meta name="twitter:title" content="AI Agent - Intelligent Task Automation Platform">
+  <meta property="og:description" content="AI-powered agent platform that plans tasks, uses tools, remembers context, and automates workflows.">
+  <meta name="twitter:description" content="AI-powered agent platform that plans tasks, uses tools, remembers context, and automates workflows.">
+</head>
+
+  <body>
+    <div id="splash-loader">
+      <div class="splash-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg>
+      </div>
+      <div class="splash-dots"><span></span><span></span><span></span></div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

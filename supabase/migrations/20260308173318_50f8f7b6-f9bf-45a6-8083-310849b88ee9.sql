@@ -1,0 +1,1 @@
+CREATE POLICY "Users can delete own document messages" ON public.document_messages FOR DELETE TO authenticated USING (auth.uid() = user_id);
